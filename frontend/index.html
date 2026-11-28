@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediFlow | Admin Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+
+    <button class="menu-toggle" id="menuToggle">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <i class="bi bi-heart-pulse-fill"></i>
+    <span class="brand-name">MediFlow</span>
+
+</div>
+
+    <!-- Existing sidebar content -->
+
+
+        <div class="sidebar-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#" class="nav-link active">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span class="nav-label">Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span class="nav-label">Patients</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-person-badge-fill"></i>
+                <span class="nav-label">Doctors</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-hospital-fill"></i>
+                <span class="nav-label">Departments</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-calendar-check-fill"></i>
+                <span class="nav-label">Appointments</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-activity"></i>
+                <span class="nav-label">OPD & Queue</span>
+            </a>
+
+            <div class="sidebar-heading">MANAGEMENT</div>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-bar-chart-fill"></i>
+                <span class="nav-label">Reports</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-robot"></i>
+                <span class="nav-label">AI Assistant</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-gear-fill"></i>
+                <span class="nav-label">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="bi bi-hospital"></i>
+            <span class="nav-label">Hospital Administration</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button">
+    <i class="bi bi-list"></i>
+</button>
+
+            <div class="topbar-title">
+                <h5>Dashboard</h5>
+                <small>Hospital Management System</small>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-button">
+                    <i class="bi bi-bell"></i>
+                </button>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">AD</div>
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <small>Hospital Admin</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-container">
+
+            <div class="welcome-section">
+                <div>
+                    <h3>Welcome back, Administrator!</h3>
+                    <p>Here's what's happening in your hospital today.</p>
+                </div>
+
+                <div class="date-display">
+                    <i class="bi bi-calendar3"></i>
+                    Hospital Overview
+                </div>
+            </div>
+
+
+            <!-- Statistics -->
+            <div class="row g-3">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon patients">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+                        <p>Total Patients</p>
+                        <h3>1,248</h3>
+                        <small>Registered patients</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon doctors">
+                            <i class="bi bi-person-badge-fill"></i>
+                        </div>
+                        <p>Total Doctors</p>
+                        <h3>48</h3>
+                        <small>Registered doctors</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon appointments">
+                            <i class="bi bi-calendar-check-fill"></i>
+                        </div>
+                        <p>Today's Appointments</p>
+                        <h3>86</h3>
+                        <small>Scheduled appointments</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="stat-card">
+                        <div class="stat-icon queue">
+                            <i class="bi bi-activity"></i>
+                        </div>
+                        <p>OPD Waiting</p>
+                        <h3>23</h3>
+                        <small>Patients in queue</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+<!-- Clinical Operations -->
+<div class="row g-3 mt-2">
+
+    <!-- Doctor Availability -->
+    <div class="col-12 col-xl-5">
+        <div class="content-card">
+
+            <div class="section-header">
+                <h5>Doctor Availability</h5>
+                <span>Today's Status</span>
+            </div>
+
+            <div class="doctor-item">
+                <div class="doctor-avatar">AK</div>
+                <div class="doctor-info">
+                    <strong>Dr. Ahmed Khan</strong>
+                    <small>Cardiology</small>
+                </div>
+                <span class="status available">Available</span>
+            </div>
+
+            <div class="doctor-item">
+                <div class="doctor-avatar">SA</div>
+                <div class="doctor-info">
+                    <strong>Dr. Sara Ali</strong>
+                    <small>Neurology</small>
+                </div>
+                <span class="status busy">Busy</span>
+            </div>
+
+            <div class="doctor-item">
+                <div class="doctor-avatar">UM</div>
+                <div class="doctor-info">
+                    <strong>Dr. Usman Malik</strong>
+                    <small>Orthopedics</small>
+                </div>
+                <span class="status available">Available</span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- OPD Queue -->
+    <div class="col-12 col-xl-7">
+        <div class="content-card">
+
+            <div class="section-header">
+                <h5>Live OPD Queue</h5>
+                <span class="queue-active">● Active</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Patient</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>#OPD-021</td>
+                            <td>Ali Raza</td>
+                            <td>Cardiology</td>
+                            <td><span class="status waiting">Waiting</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>#OPD-022</td>
+                            <td>Ahmed Khan</td>
+                            <td>Neurology</td>
+                            <td><span class="status consulting">Consulting</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>#OPD-023</td>
+                            <td>Sara Ahmed</td>
+                            <td>Orthopedics</td>
+                            <td><span class="status waiting">Waiting</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Recent Appointments -->
+<div class="content-card mt-4">
+
+    <div class="section-header">
+        <div>
+            <h5>Recent Appointments</h5>
+            <small class="text-muted">Latest patient appointments</small>
+        </div>
+
+        <a href="#" class="view-all">View All</a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table align-middle appointment-table">
+
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Ahmed Khan</td>
+                    <td>Dr. Sara Ali</td>
+                    <td>Cardiology</td>
+                    <td>25 Nov 2026</td>
+                    <td>09:30 AM</td>
+                    <td><span class="appointment-status confirmed">Confirmed</span></td>
+                </tr>
+
+                <tr>
+                    <td>Ali Raza</td>
+                    <td>Dr. Ahmed Khan</td>
+                    <td>Neurology</td>
+                    <td>25 Nov 2026</td>
+                    <td>10:00 AM</td>
+                    <td><span class="appointment-status pending">Pending</span></td>
+                </tr>
+
+                <tr>
+                    <td>Sara Ahmed</td>
+                    <td>Dr. Usman Malik</td>
+                    <td>Orthopedics</td>
+                    <td>25 Nov 2026</td>
+                    <td>10:30 AM</td>
+                    <td><span class="appointment-status completed">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>Usman Ali</td>
+                    <td>Dr. Sara Ali</td>
+                    <td>Cardiology</td>
+                    <td>25 Nov 2026</td>
+                    <td>11:00 AM</td>
+                    <td><span class="appointment-status cancelled">Cancelled</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- Hospital Analytics -->
+<div class="analytics-grid">
+
+    <div class="content-card">
+        <div class="section-header">
+            <h3>Appointment Overview</h3>
+            <span class="text-muted">This Week</span>
+        </div>
+
+        <div class="analytics-placeholder">
+            <i class="bi bi-bar-chart-line"></i>
+            <h4>Appointment Statistics</h4>
+            <p>Weekly appointment trends will appear here.</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="section-header">
+            <h3>Department Overview</h3>
+            <span class="text-muted">By Patients</span>
+        </div>
+
+        <div class="department-list">
+            <div class="department-item">
+                <span>Cardiology</span>
+                <strong>320</strong>
+            </div>
+            <div class="department-item">
+                <span>Neurology</span>
+                <strong>245</strong>
+            </div>
+            <div class="department-item">
+                <span>Orthopedics</span>
+                <strong>190</strong>
+            </div>
+            <div class="department-item">
+                <span>General Medicine</span>
+                <strong>165</strong>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
