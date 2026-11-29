@@ -50,8 +50,12 @@ patientForm.addEventListener("submit", function (event) {
     // Reset form and close modal
     patientForm.reset();
 
-    const modal = bootstrap.Modal.getInstance(patientModal);
+  const modal = bootstrap.Modal.getInstance(patientModal);
 
+// Remove focus from the button inside the modal
+document.activeElement.blur();
+
+// Return focus after modal closes
 patientModal.addEventListener("hidden.bs.modal", function () {
     document.getElementById("addPatientBtn").focus();
 }, { once: true });
@@ -61,3 +65,39 @@ modal.hide();
     alert("Patient registered successfully!");
 
 });
+
+// Patient Search and Status Filter
+const patientSearch = document.getElementById("patientSearch");
+const patientStatusFilter = document.getElementById("patientStatusFilter");
+
+function filterPatients() {
+
+    const searchText = patientSearch.value.toLowerCase();
+    const selectedStatus = patientStatusFilter.value;
+    const rows = patientsTableBody.querySelectorAll("tr");
+
+    rows.forEach(function (row) {
+
+        const patientName = row.cells[1].textContent.toLowerCase();
+        const phone = row.cells[3].textContent.toLowerCase();
+        const status = row.cells[5].textContent.trim();
+
+        const matchesSearch =
+            patientName.includes(searchText) ||
+            phone.includes(searchText);
+
+        const matchesStatus =
+            selectedStatus === "All" ||
+            status === selectedStatus;
+
+        if (matchesSearch && matchesStatus) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+}
+
+patientSearch.addEventListener("input", filterPatients);
+patientStatusFilter.addEventListener("change", filterPatients);
