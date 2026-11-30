@@ -18,6 +18,31 @@ patientForm.addEventListener("submit", function (event) {
         emergencyContact: document.getElementById("patientEmergency").value
     };
 
+    // Update existing patient
+if (isEditingPatient && selectedPatientRow) {
+
+    selectedPatientRow.cells[1].textContent = patient.name;
+    selectedPatientRow.cells[2].textContent = patient.gender;
+    selectedPatientRow.cells[3].textContent = patient.phone;
+
+    // Reset editing mode
+    isEditingPatient = false;
+    selectedPatientRow = null;
+
+    // Reset form
+    patientForm.reset();
+
+    // Close Add Patient Modal
+    document.activeElement.blur();
+
+    const modal = bootstrap.Modal.getInstance(patientModal);
+    modal.hide();
+
+    alert("Patient details updated successfully!");
+
+    return;
+}
+
     // Generate patient ID
     const patientID = "PT-" + (1001 + patientsTableBody.rows.length);
 
@@ -39,11 +64,15 @@ patientForm.addEventListener("submit", function (event) {
         newRow.appendChild(cell);
     });
 
-    // Add action button
-    const actionCell = document.createElement("td");
-    actionCell.textContent = "View";
-    newRow.appendChild(actionCell);
+    // Add View button
+const actionCell = document.createElement("td");
 
+const viewButton = document.createElement("button");
+viewButton.className = "btn btn-sm btn-light view-patient-btn";
+viewButton.innerHTML = '<i class="bi bi-eye"></i>';
+
+actionCell.appendChild(viewButton);
+newRow.appendChild(actionCell);
     // Add row to table
     patientsTableBody.appendChild(newRow);
 
@@ -101,3 +130,85 @@ function filterPatients() {
 
 patientSearch.addEventListener("input", filterPatients);
 patientStatusFilter.addEventListener("change", filterPatients);
+
+// View Patient Details
+let selectedPatientRow = null;
+let lastViewButton = null;
+
+const viewPatientModal = document.getElementById("viewPatientModal");
+
+patientsTableBody.addEventListener("click", function (event) {
+
+    const viewButton = event.target.closest(".view-patient-btn");
+
+    if (!viewButton) return;
+
+    lastViewButton = viewButton;
+
+    const row = viewButton.closest("tr");
+    selectedPatientRow = row;
+
+    document.getElementById("viewPatientID").textContent = row.cells[0].textContent;
+    document.getElementById("viewPatientName").textContent = row.cells[1].textContent;
+    document.getElementById("viewPatientGender").textContent = row.cells[2].textContent;
+    document.getElementById("viewPatientPhone").textContent = row.cells[3].textContent;
+    document.getElementById("viewPatientDate").textContent = row.cells[4].textContent;
+    document.getElementById("viewPatientStatus").textContent = row.cells[5].textContent;
+
+    const viewModal = bootstrap.Modal.getOrCreateInstance(viewPatientModal);
+
+    viewModal.show();
+});
+
+// Remove focus before modal closes
+viewPatientModal.addEventListener("hide.bs.modal", function () {
+
+    if (viewPatientModal.contains(document.activeElement)) {
+        document.activeElement.blur();
+    }
+
+});
+
+// Restore focus after modal closes
+viewPatientModal.addEventListener("hidden.bs.modal", function () {
+
+    if (lastViewButton && lastViewButton.isConnected) {
+        lastViewButton.focus();
+    }
+
+});
+
+// Edit Patient Button
+let isEditingPatient = false;
+const editPatientBtn = document.getElementById("editPatientBtn");
+
+editPatientBtn.addEventListener("click", function () {
+
+    if (!selectedPatientRow) return;
+    isEditingPatient = true;
+
+    // Get existing patient details
+const cells = selectedPatientRow.cells;
+
+document.getElementById("patientName").value = cells[1].textContent;
+document.getElementById("patientGender").value = cells[2].textContent;
+document.getElementById("patientPhone").value = cells[3].textContent;
+
+    // Remove focus before closing View Modal
+    document.activeElement.blur();
+
+    // Wait until View Modal is completely closed
+    viewPatientModal.addEventListener("hidden.bs.modal", function () {
+
+        // Open Add Patient Modal
+        const patientModalInstance =
+            bootstrap.Modal.getOrCreateInstance(patientModal);
+
+        patientModalInstance.show();
+
+    }, { once: true });
+
+    // Close View Patient Modal
+    bootstrap.Modal.getInstance(viewPatientModal).hide();
+
+});

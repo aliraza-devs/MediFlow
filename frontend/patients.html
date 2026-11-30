@@ -250,7 +250,7 @@
                     <td>25 Nov 2026</td>
                     <td><span class="badge bg-success">Active</span></td>
                     <td>
-                        <button class="btn btn-sm btn-light">
+                        <button class="btn btn-sm btn-light view-patient-btn">
                             <i class="bi bi-eye"></i>
                         </button>
                     </td>
@@ -264,7 +264,7 @@
                     <td>24 Nov 2026</td>
                     <td><span class="badge bg-success">Active</span></td>
                     <td>
-                        <button class="btn btn-sm btn-light">
+                        <button class="btn btn-sm btn-light view-patient-btn">
                             <i class="bi bi-eye"></i>
                         </button>
                     </td>
@@ -278,7 +278,7 @@
                     <td>23 Nov 2026</td>
                     <td><span class="badge bg-secondary">Inactive</span></td>
                     <td>
-                        <button class="btn btn-sm btn-light">
+                        <button class="btn btn-sm btn-light view-patient-btn">
                             <i class="bi bi-eye"></i>
                         </button>
                     </td>
@@ -381,6 +381,64 @@
                     <i class="bi bi-person-plus"></i> Register Patient
                 </button>
             </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- View Patient Modal -->
+<div class="modal fade" id="viewPatientModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Patient Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="text-muted">Patient ID</label>
+                    <h6 id="viewPatientID">-</h6>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted">Full Name</label>
+                    <h6 id="viewPatientName">-</h6>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted">Gender</label>
+                    <h6 id="viewPatientGender">-</h6>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted">Phone</label>
+                    <h6 id="viewPatientPhone">-</h6>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted">Registration Date</label>
+                    <h6 id="viewPatientDate">-</h6>
+                </div>
+
+                <div class="mb-3">
+                    <label class="text-muted">Status</label>
+                    <h6 id="viewPatientStatus">-</h6>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+    <button type="button" class="btn btn-primary" id="editPatientBtn">
+        <i class="bi bi-pencil-square"></i> Edit Patient
+    </button>
+
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        Close
+    </button>
+</div>
 
         </div>
     </div>
