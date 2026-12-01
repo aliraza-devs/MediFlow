@@ -25,6 +25,8 @@ if (isEditingPatient && selectedPatientRow) {
     selectedPatientRow.cells[2].textContent = patient.gender;
     selectedPatientRow.cells[3].textContent = patient.phone;
 
+    selectedPatientRow.dataset.patientDetails = JSON.stringify(patient);
+
     // Reset editing mode
     isEditingPatient = false;
     selectedPatientRow = null;
@@ -48,6 +50,7 @@ if (isEditingPatient && selectedPatientRow) {
 
     // Create new table row
     const newRow = document.createElement("tr");
+    newRow.dataset.patientDetails = JSON.stringify(patient);
 
     const values = [
         patientID,
@@ -58,12 +61,17 @@ if (isEditingPatient && selectedPatientRow) {
         "Active"
     ];
 
-    values.forEach(function (value) {
-        const cell = document.createElement("td");
-        cell.textContent = value;
-        newRow.appendChild(cell);
-    });
+    values.forEach(function (value, index) {
+    const cell = document.createElement("td");
 
+    if (index === 5) {
+        cell.innerHTML = '<span class="badge bg-success">Active</span>';
+    } else {
+        cell.textContent = value;
+    }
+
+    newRow.appendChild(cell);
+});
     // Add View button
 const actionCell = document.createElement("td");
 
@@ -154,6 +162,17 @@ patientsTableBody.addEventListener("click", function (event) {
     document.getElementById("viewPatientPhone").textContent = row.cells[3].textContent;
     document.getElementById("viewPatientDate").textContent = row.cells[4].textContent;
     document.getElementById("viewPatientStatus").textContent = row.cells[5].textContent;
+    // Get complete patient details
+const patient = row.dataset.patientDetails
+    ? JSON.parse(row.dataset.patientDetails)
+    : null;
+
+// Display additional details
+document.getElementById("viewPatientDOB").textContent = patient?.dob || "-";
+document.getElementById("viewPatientCNIC").textContent = patient?.cnic || "-";
+document.getElementById("viewPatientBloodGroup").textContent = patient?.bloodGroup || "-";
+document.getElementById("viewPatientAddress").textContent = patient?.address || "-";
+document.getElementById("viewPatientEmergency").textContent = patient?.emergencyContact || "-";
 
     const viewModal = bootstrap.Modal.getOrCreateInstance(viewPatientModal);
 
@@ -187,12 +206,34 @@ editPatientBtn.addEventListener("click", function () {
     if (!selectedPatientRow) return;
     isEditingPatient = true;
 
-    // Get existing patient details
-const cells = selectedPatientRow.cells;
+// Get patient details
+const patientData = selectedPatientRow.dataset.patientDetails;
 
-document.getElementById("patientName").value = cells[1].textContent;
-document.getElementById("patientGender").value = cells[2].textContent;
-document.getElementById("patientPhone").value = cells[3].textContent;
+let patient = {};
+
+if (patientData) {
+    patient = JSON.parse(patientData);
+
+    document.getElementById("patientName").value = patient.name;
+    document.getElementById("patientGender").value = patient.gender;
+    document.getElementById("patientDOB").value = patient.dob;
+    document.getElementById("patientPhone").value = patient.phone;
+    document.getElementById("patientCNIC").value = patient.cnic;
+    document.getElementById("patientBloodGroup").value = patient.bloodGroup;
+    document.getElementById("patientAddress").value = patient.address;
+    document.getElementById("patientEmergency").value = patient.emergencyContact;
+
+} else {
+
+    const cells = selectedPatientRow.cells;
+
+    document.getElementById("patientName").value = cells[1].textContent;
+    document.getElementById("patientGender").value = cells[2].textContent;
+    document.getElementById("patientPhone").value = cells[3].textContent;
+
+}
+
+
 
     // Remove focus before closing View Modal
     document.activeElement.blur();
@@ -205,10 +246,27 @@ document.getElementById("patientPhone").value = cells[3].textContent;
             bootstrap.Modal.getOrCreateInstance(patientModal);
 
         patientModalInstance.show();
+        document.getElementById("patientSubmitBtn").textContent = "Update Patient";
 
     }, { once: true });
 
     // Close View Patient Modal
     bootstrap.Modal.getInstance(viewPatientModal).hide();
+
+    
+});
+
+// Reset form when Add Patient Modal closes
+patientModal.addEventListener("hidden.bs.modal", function () {
+
+    if (isEditingPatient) {
+        isEditingPatient = false;
+        selectedPatientRow = null;
+
+        patientForm.reset();
+
+        document.getElementById("patientSubmitBtn").innerHTML =
+            '<i class="bi bi-person-plus"></i> Register Patient';
+    }
 
 });
