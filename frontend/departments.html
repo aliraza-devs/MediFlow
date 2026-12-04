@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | MediFlow</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Project CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/departments.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <button class="menu-toggle" id="menuToggle" type="button">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <i class="bi bi-heart-pulse-fill"></i>
+            <span class="brand-name">MediFlow</span>
+        </div>
+
+        <div class="sidebar-heading">MAIN MENU</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="index.html" class="nav-link">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span class="nav-label">Dashboard</span>
+            </a>
+
+            <a href="patients.html" class="nav-link">
+                <i class="bi bi-people-fill"></i>
+                <span class="nav-label">Patients</span>
+            </a>
+
+            <a href="doctors.html" class="nav-link">
+                <i class="bi bi-person-badge-fill"></i>
+                <span class="nav-label">Doctors</span>
+            </a>
+
+            <a href="departments.html" class="nav-link active">
+                <i class="bi bi-hospital-fill"></i>
+                <span class="nav-label">Departments</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-calendar-check-fill"></i>
+                <span class="nav-label">Appointments</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-activity"></i>
+                <span class="nav-label">OPD & Queue</span>
+            </a>
+
+            <div class="sidebar-heading">MANAGEMENT</div>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-bar-chart-fill"></i>
+                <span class="nav-label">Reports</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-robot"></i>
+                <span class="nav-label">AI Assistant</span>
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="bi bi-gear-fill"></i>
+                <span class="nav-label">Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="bi bi-hospital"></i>
+            <span class="nav-label">Hospital Administration</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar-title">
+                <h5>Departments</h5>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button class="icon-button" type="button">
+                    <i class="bi bi-bell"></i>
+                </button>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">AD</div>
+
+                    <div class="profile-info">
+                        <strong>Administrator</strong>
+                        <small>Hospital Admin</small>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+
+        <!-- Department Page -->
+        <div class="dashboard-container">
+
+            <!-- Page Heading -->
+            <div class="welcome-section">
+                <div>
+                    <h3>Department Management</h3>
+                    <p>Manage hospital departments and their information.</p>
+                </div>
+            </div>
+
+
+            <!-- Department Statistics -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 shadow-sm p-3">
+                        <small class="text-muted">Total Departments</small>
+                        <h3 class="mt-2 mb-0">12</h3>
+                        <small class="text-success mt-2">Hospital departments</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 shadow-sm p-3">
+                        <small class="text-muted">Active Departments</small>
+                        <h3 class="mt-2 mb-0">10</h3>
+                        <small class="text-success mt-2">Currently active</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 shadow-sm p-3">
+                        <small class="text-muted">Total Doctors</small>
+                        <h3 class="mt-2 mb-0">48</h3>
+                        <small class="text-muted mt-2">Across departments</small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border-0 shadow-sm p-3">
+                        <small class="text-muted">Inactive Departments</small>
+                        <h3 class="mt-2 mb-0">2</h3>
+                        <small class="text-muted mt-2">Currently inactive</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Department Records -->
+            <div class="card border-0 shadow-sm p-3">
+
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                    <div>
+                        <h5 class="mb-1">All Departments</h5>
+                        <small class="text-muted">View and manage hospital departments</small>
+                    </div>
+
+                    <button class="btn btn-primary"
+                            id="addDepartmentBtn"
+                            type="button"
+                            data-bs-toggle="modal"
+                            data-bs-target="#departmentModal">
+
+                        <i class="bi bi-plus-lg me-2"></i>
+                        Add Department
+
+                    </button>
+
+                </div>
+
+
+                <!-- Search and Filter -->
+                <div class="row g-2 mb-3">
+
+                    <div class="col-12 col-md-6">
+                        <div class="input-group">
+
+                            <span class="input-group-text bg-white">
+                                <i class="bi bi-search"></i>
+                            </span>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="departmentSearch"
+                                placeholder="Search by department name or ID..."
+                            >
+
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                        <select class="form-select" id="departmentStatusFilter">
+
+                            <option value="All">All Status</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- Department Table -->
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Department ID</th>
+                                <th>Department Name</th>
+                                <th>Head of Department</th>
+                                <th>Doctors</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="departmentsTableBody">
+
+                            <tr>
+                                <td>DEP-101</td>
+                                <td>Cardiology</td>
+                                <td>Dr. Ahmed Khan</td>
+                                <td>8</td>
+                                <td>
+                                    <span class="badge bg-success">Active</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-light view-department-btn"
+                                            type="button">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>DEP-102</td>
+                                <td>Dermatology</td>
+                                <td>Dr. Sara Ahmed</td>
+                                <td>5</td>
+                                <td>
+                                    <span class="badge bg-success">Active</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-light view-department-btn"
+                                            type="button">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>DEP-103</td>
+                                <td>Neurology</td>
+                                <td>Dr. Usman Ali</td>
+                                <td>4</td>
+                                <td>
+                                    <span class="badge bg-secondary">Inactive</span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-light view-department-btn"
+                                            type="button">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Add Department Modal -->
+        <div class="modal fade" id="departmentModal" tabindex="-1">
+
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add New Department</h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <form id="departmentForm">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Department Name</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="departmentName"
+                                        placeholder="Enter department name"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Head of Department</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="departmentHead"
+                                        placeholder="Enter doctor's name"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Department Location</label>
+
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="departmentLocation"
+                                        placeholder="e.g. Block A, Floor 2"
+                                    >
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Contact Number</label>
+
+                                    <input
+                                        type="tel"
+                                        class="form-control"
+                                        id="departmentPhone"
+                                        placeholder="Enter contact number"
+                                    >
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Description</label>
+
+                                    <textarea
+                                        class="form-control"
+                                        rows="3"
+                                        id="departmentDescription"
+                                        placeholder="Enter department description"
+                                    ></textarea>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Status</label>
+
+                                    <select class="form-select"
+                                            id="departmentStatus"
+                                            required>
+
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+
+                                    </select>
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-light"
+                                data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                form="departmentForm"
+                                class="btn btn-primary"
+                                id="departmentSubmitBtn">
+
+                            <i class="bi bi-plus-lg me-1"></i>
+                            Add Department
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- View Department Modal -->
+        <div class="modal fade" id="viewDepartmentModal" tabindex="-1">
+
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">Department Details</h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label class="text-muted">Department ID</label>
+                            <h6 id="viewDepartmentID">-</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">Department Name</label>
+                            <h6 id="viewDepartmentName">-</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">Head of Department</label>
+                            <h6 id="viewDepartmentHead">-</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">Number of Doctors</label>
+                            <h6 id="viewDepartmentDoctors">-</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">Location</label>
+                            <h6 id="viewDepartmentLocation">-</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">Contact Number</label>
+                            <h6 id="viewDepartmentPhone">-</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">Description</label>
+                            <h6 id="viewDepartmentDescription">-</h6>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="text-muted">Status</label>
+                            <h6 id="viewDepartmentStatus">-</h6>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button" class="btn btn-primary" id="editDepartmentBtn">
+    <i class="bi bi-pencil-square"></i> Edit Department
+</button>
+
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Close
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Project JS -->
+    <script src="js/app.js"></script>
+    <script src="js/departments.js"></script>
+
+</body>
+</html>
