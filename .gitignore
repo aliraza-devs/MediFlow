@@ -14,3 +14,8 @@ Thumbs.db
 
 # Editor settings
 .vscode/
+# AI coding agent files
+**/.claude/
+**/.agents/
+**/.windsurf/
+**/skills-lock.json
