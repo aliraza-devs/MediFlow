@@ -14,7 +14,7 @@ app.use("/api", testRoutes);
 app.get("/", (req, res) => {
     res.json({
         message: "Welcome to MediFlow API",
-        status: "Server is running"
+        status: "Server is runing"
     });
 });
 
