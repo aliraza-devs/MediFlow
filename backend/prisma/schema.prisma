@@ -31,6 +31,8 @@ model User {
 
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  doctor Doctor?
 }
 
 model Patient {
@@ -51,3 +53,51 @@ model Patient {
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
 }
+
+
+enum DoctorStatus {
+  AVAILABLE
+  UNAVAILABLE
+  ON_LEAVE
+}
+
+enum DepartmentStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Department {
+  id          String           @id @default(uuid())
+  name        String           @unique
+  head        String?
+  location    String?
+  phone       String?
+  description String?
+  status      DepartmentStatus @default(ACTIVE)
+
+  doctors     Doctor[]
+
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Doctor {
+  id             String       @id @default(uuid())
+  userId         String?      @unique
+  departmentId   String?
+  name           String
+  email          String?      @unique
+  phone          String?
+  specialization String?
+  qualification  String?
+  experience     Int?
+  consultationFee Decimal?    @db.Decimal(10, 2)
+  status         DoctorStatus @default(AVAILABLE)
+
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  department     Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
