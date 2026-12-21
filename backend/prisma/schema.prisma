@@ -31,7 +31,8 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  doctor Doctor?
+  doctor        Doctor?
+  notifications Notification[]
 }
 
 model Patient {
@@ -49,10 +50,11 @@ model Patient {
 
   user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
 
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  appointments Appointment[]
-  opdTokens    OPDToken[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  appointments   Appointment[]
+  opdTokens      OPDToken[]
+  medicalRecords MedicalRecord[]
 }
 
 enum DoctorStatus {
@@ -99,10 +101,11 @@ model Doctor {
   user       User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
   department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  appointments Appointment[]
-  opdTokens    OPDToken[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  appointments   Appointment[]
+  opdTokens      OPDToken[]
+  medicalRecords MedicalRecord[]
 }
 
 enum AppointmentStatus {
@@ -125,9 +128,10 @@ model Appointment {
   doctor     Doctor      @relation(fields: [doctorId], references: [id], onDelete: Restrict)
   department Department? @relation(fields: [departmentId], references: [id], onDelete: SetNull)
 
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  opdToken  OPDToken?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  opdToken      OPDToken?
+  medicalRecord MedicalRecord?
 }
 
 enum TokenStatus {
@@ -160,4 +164,44 @@ model OPDToken {
   updatedAt DateTime @updatedAt
 
   @@unique([queueDate, tokenNumber])
+}
+
+model MedicalRecord {
+  id            String  @id @default(uuid())
+  patientId     String
+  doctorId      String
+  appointmentId String? @unique
+
+  diagnosis    String?
+  symptoms     String?
+  treatment    String?
+  prescription String?
+  notes        String?
+  visitDate    DateTime @default(now())
+
+  patient     Patient      @relation(fields: [patientId], references: [id], onDelete: Restrict)
+  doctor      Doctor       @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum NotificationType {
+  APPOINTMENT
+  QUEUE
+  GENERAL
+}
+
+model Notification {
+  id      String           @id @default(uuid())
+  userId  String
+  title   String
+  message String
+  type    NotificationType @default(GENERAL)
+  isRead  Boolean          @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
 }
