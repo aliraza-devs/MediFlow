@@ -22,3 +22,6 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
     console.log(`MediFlow server running on port ${PORT}`);
 });
+
+const patientRoutes = require("./routes/patientRoutes");
+app.use("/api/patients", patientRoutes);
