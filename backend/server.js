@@ -25,3 +25,15 @@ app.listen(PORT, () => {
 
 const patientRoutes = require("./routes/patientRoutes");
 app.use("/api/patients", patientRoutes);
+
+const doctorRoutes = require("./routes/doctorRoutes");
+app.use("/api/doctors", doctorRoutes);
+
+const departmentRoutes = require("./routes/departmentRoutes");
+app.use("/api/departments", departmentRoutes);
+
+const appointmentRoutes = require("./routes/appointmentRoutes");
+app.use("/api/appointments", appointmentRoutes);
+
+const opdQueueRoutes = require("./routes/opdQueueRoutes");
+app.use("/api/opd-queue", opdQueueRoutes);
