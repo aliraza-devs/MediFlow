@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records | MediFlow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <button class="menu-toggle" id="menuToggle" type="button">
+            <i class="bi bi-list"></i>
+        </button>
+        <i class="bi bi-heart-pulse-fill"></i>
+        <span class="brand-name">MediFlow</span>
+    </div>
+
+    <div class="sidebar-heading">MAIN MENU</div>
+
+    <nav class="sidebar-nav">
+        <a href="index.html" class="nav-link">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span class="nav-label">Dashboard</span>
+        </a>
+
+        <a href="patients.html" class="nav-link">
+            <i class="bi bi-people-fill"></i>
+            <span class="nav-label">Patients</span>
+        </a>
+
+        <a href="doctors.html" class="nav-link">
+            <i class="bi bi-person-badge-fill"></i>
+            <span class="nav-label">Doctors</span>
+        </a>
+
+        <a href="departments.html" class="nav-link">
+            <i class="bi bi-hospital-fill"></i>
+            <span class="nav-label">Departments</span>
+        </a>
+
+        <a href="appointments.html" class="nav-link">
+            <i class="bi bi-calendar-check-fill"></i>
+            <span class="nav-label">Appointments</span>
+        </a>
+
+        <a href="opd-queue.html" class="nav-link">
+            <i class="bi bi-activity"></i>
+            <span class="nav-label">OPD & Queue</span>
+        </a>
+
+        <a href="medical-records.html" class="nav-link active">
+            <i class="bi bi-file-medical-fill"></i>
+            <span class="nav-label">Medical Records</span>
+        </a>
+
+        <div class="sidebar-heading">MANAGEMENT</div>
+
+        <a href="reports.html" class="nav-link">
+            <i class="bi bi-bar-chart-fill"></i>
+            <span class="nav-label">Reports</span>
+        </a>
+
+        <a href="ai-assistant.html" class="nav-link">
+            <i class="bi bi-robot"></i>
+            <span class="nav-label">AI Assistant</span>
+        </a>
+
+        <a href="settings.html" class="nav-link">
+            <i class="bi bi-gear-fill"></i>
+            <span class="nav-label">Settings</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <i class="bi bi-hospital"></i>
+        <span class="nav-label">Hospital Administration</span>
+    </div>
+</aside>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <div class="topbar-title">
+            <h5>Medical Records</h5>
+        </div>
+
+        <div class="topbar-actions">
+            <button class="icon-button">
+                <i class="bi bi-bell"></i>
+            </button>
+
+            <div class="admin-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <small>Hospital Admin</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+
+        <div class="welcome-section">
+            <div>
+                <h3>Medical Records Management</h3>
+                <p>Manage patient diagnoses, treatments and medical history.</p>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm p-3">
+                    <small class="text-muted">Total Records</small>
+                    <h3 class="mt-2 mb-0" id="totalRecords">3</h3>
+                    <small class="text-success mt-2">Medical records</small>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm p-3">
+                    <small class="text-muted">Today's Records</small>
+                    <h3 class="mt-2 mb-0" id="todayRecords">1</h3>
+                    <small class="text-muted mt-2">Today's consultations</small>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm p-3">
+                    <small class="text-muted">Patients Covered</small>
+                    <h3 class="mt-2 mb-0" id="patientsCovered">3</h3>
+                    <small class="text-muted mt-2">Unique patients</small>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card border-0 shadow-sm p-3">
+                    <small class="text-muted">Doctors Involved</small>
+                    <h3 class="mt-2 mb-0" id="doctorsInvolved">2</h3>
+                    <small class="text-muted mt-2">Unique doctors</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Records Table -->
+        <div class="card border-0 shadow-sm p-3">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                <div>
+                    <h5 class="mb-1">All Medical Records</h5>
+                    <small class="text-muted">View and manage patient medical history</small>
+                </div>
+
+                <button class="btn btn-primary" id="addRecordBtn"
+                        data-bs-toggle="modal" data-bs-target="#recordModal">
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Add Medical Record
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="row g-2 mb-3">
+                <div class="col-12 col-md-6">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" class="form-control"
+                               id="recordSearch"
+                               placeholder="Search by patient or diagnosis...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Record ID</th>
+                            <th>Patient Name</th>
+                            <th>Doctor</th>
+                            <th>Diagnosis</th>
+                            <th>Visit Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recordsTableBody">
+
+                        <tr>
+                            <td>MR-1001</td>
+                            <td>Ali Raza</td>
+                            <td>Dr. Ahmed Khan</td>
+                            <td>Hypertension</td>
+                            <td>23 Dec 2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-light view-record-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>MR-1002</td>
+                            <td>Ahmed Khan</td>
+                            <td>Dr. Sara Malik</td>
+                            <td>Common Cold</td>
+                            <td>22 Dec 2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-light view-record-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>MR-1003</td>
+                            <td>Sara Ahmed</td>
+                            <td>Dr. Ahmed Khan</td>
+                            <td>Vitamin Deficiency</td>
+                            <td>20 Dec 2026</td>
+                            <td>
+                                <button class="btn btn-sm btn-light view-record-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- Add/Edit Medical Record Modal -->
+<div class="modal fade" id="recordModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Add Medical Record</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <form id="recordForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Patient Name</label>
+                            <select class="form-select" id="recordPatient" required>
+                                <option value="">Select patient</option>
+                                <option>Ali Raza</option>
+                                <option>Ahmed Khan</option>
+                                <option>Sara Ahmed</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Doctor Name</label>
+                            <select class="form-select" id="recordDoctor" required>
+                                <option value="">Select doctor</option>
+                                <option>Dr. Ahmed Khan</option>
+                                <option>Dr. Sara Malik</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Visit Date</label>
+                            <input type="date" class="form-control" id="recordDate" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Diagnosis</label>
+                            <input type="text" class="form-control" id="recordDiagnosis"
+                                   placeholder="Enter diagnosis" required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Symptoms</label>
+                            <textarea class="form-control" id="recordSymptoms"
+                                      rows="2" placeholder="Describe patient symptoms"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Treatment</label>
+                            <textarea class="form-control" id="recordTreatment"
+                                      rows="2" placeholder="Enter treatment details"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Prescription</label>
+                            <textarea class="form-control" id="recordPrescription"
+                                      rows="2" placeholder="Enter prescribed medicines"></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Additional Notes</label>
+                            <textarea class="form-control" id="recordNotes"
+                                      rows="2" placeholder="Additional medical notes"></textarea>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button type="submit" form="recordForm"
+                        class="btn btn-primary" id="recordSubmitBtn">
+                    <i class="bi bi-plus-lg"></i> Save Record
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- View Medical Record Modal -->
+<div class="modal fade" id="viewRecordModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Medical Record Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="text-muted">Record ID</label>
+                        <h6 id="viewRecordID">-</h6>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted">Visit Date</label>
+                        <h6 id="viewRecordDate">-</h6>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted">Patient Name</label>
+                        <h6 id="viewRecordPatient">-</h6>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted">Doctor Name</label>
+                        <h6 id="viewRecordDoctor">-</h6>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="text-muted">Diagnosis</label>
+                        <h6 id="viewRecordDiagnosis">-</h6>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="text-muted">Symptoms</label>
+                        <p id="viewRecordSymptoms">-</p>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="text-muted">Treatment</label>
+                        <p id="viewRecordTreatment">-</p>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="text-muted">Prescription</label>
+                        <p id="viewRecordPrescription">-</p>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="text-muted">Additional Notes</label>
+                        <p id="viewRecordNotes">-</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="editRecordBtn">
+                    <i class="bi bi-pencil-square"></i> Edit Record
+                </button>
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/medical-records.js"></script>
+
+</body>
+</html>
