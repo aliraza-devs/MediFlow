@@ -10,10 +10,49 @@ const {
     cancelAppointment
 } = require("../controllers/appointmentController");
 
-router.get("/", getAllAppointments);
-router.get("/:id", getAppointmentById);
-router.post("/", createAppointment);
-router.put("/:id", updateAppointment);
-router.delete("/:id", cancelAppointment);
+const {
+    protect,
+    authorizeRoles
+} = require("../middleware/authMiddleware");
+
+// View appointments
+router.get(
+    "/",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getAllAppointments
+);
+
+// View single appointment
+router.get(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getAppointmentById
+);
+
+// Create appointment
+router.post(
+    "/",
+    protect,
+    authorizeRoles("ADMIN", "RECEPTIONIST"),
+    createAppointment
+);
+
+// Update appointment
+router.put(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    updateAppointment
+);
+
+// Cancel appointment
+router.delete(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN", "RECEPTIONIST"),
+    cancelAppointment
+);
 
 module.exports = router;

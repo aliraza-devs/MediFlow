@@ -10,19 +10,49 @@ const {
     updateTokenStatus
 } = require("../controllers/opdQueueController");
 
+const {
+    protect,
+    authorizeRoles
+} = require("../middleware/authMiddleware");
+
 // Get all OPD tokens
-router.get("/", getAllTokens);
+router.get(
+    "/",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getAllTokens
+);
 
 // Call next waiting patient
-router.patch("/call-next", callNextPatient);
+router.patch(
+    "/call-next",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    callNextPatient
+);
 
 // Generate new token
-router.post("/", createToken);
+router.post(
+    "/",
+    protect,
+    authorizeRoles("ADMIN", "RECEPTIONIST"),
+    createToken
+);
 
 // Get token by ID
-router.get("/:id", getTokenById);
+router.get(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getTokenById
+);
 
 // Update token status
-router.patch("/:id/status", updateTokenStatus);
+router.patch(
+    "/:id/status",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    updateTokenStatus
+);
 
 module.exports = router;

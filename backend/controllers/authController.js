@@ -16,9 +16,10 @@ const generateToken = (user) => {
 };
 
 // Register User
+
 const registerUser = async (req, res) => {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password, gender, dob, phone } = req.body;
 
         if (!name || !email || !password) {
             return res.status(400).json({
@@ -32,8 +33,10 @@ const registerUser = async (req, res) => {
             });
         }
 
+        const normalizedEmail = email.trim().toLowerCase();
+
         const existingUser = await prisma.user.findUnique({
-            where: { email }
+            where: { email: normalizedEmail }
         });
 
         if (existingUser) {
@@ -44,39 +47,58 @@ const registerUser = async (req, res) => {
 
         const passwordHash = await bcrypt.hash(password, 12);
 
-        const user = await prisma.user.create({
-            data: {
-                name,
-                email,
-                passwordHash,
-                role: "PATIENT"
-            }
+        const user = await prisma.$transaction(async (tx) => {
+            return tx.user.create({
+                data: {
+                    name,
+                    email: normalizedEmail,
+                    passwordHash,
+                    role: "PATIENT",
+
+                    patient: {
+                        create: {
+                            name,
+                            gender,
+                            dob: dob ? new Date(dob) : null,
+                            phone
+                        }
+                    }
+                },
+                include: {
+                    patient: true
+                }
+            });
         });
 
         const token = generateToken(user);
 
         res.status(201).json({
-            message: "Registration successful",
+            message: "Patient registered successfully",
             token,
             user: {
                 id: user.id,
                 name: user.name,
                 email: user.email,
                 role: user.role
-            }
+            },
+            patient: user.patient
         });
 
     } catch (error) {
+        console.error("Registration Error:", error);
+
         res.status(500).json({
-            message: error.message
+            message: "Registration failed"
         });
     }
 };
+
 
 // Login User
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
+ const normalizedEmail = email.trim().toLowerCase();
 
         if (!email || !password) {
             return res.status(400).json({
@@ -85,8 +107,8 @@ const loginUser = async (req, res) => {
         }
 
         const user = await prisma.user.findUnique({
-            where: { email }
-        });
+    where: { email: normalizedEmail }
+            });
 
         if (!user || !user.isActive) {
             return res.status(401).json({
@@ -127,6 +149,7 @@ const loginUser = async (req, res) => {
 
 
 // Create Staff Account (Admin Only)
+
 const createStaffUser = async (req, res) => {
     try {
         const { name, email, password, role } = req.body;
@@ -149,8 +172,10 @@ const createStaffUser = async (req, res) => {
             });
         }
 
+        const normalizedEmail = email.trim().toLowerCase();
+
         const existingUser = await prisma.user.findUnique({
-            where: { email }
+            where: { email: normalizedEmail }
         });
 
         if (existingUser) {
@@ -161,13 +186,27 @@ const createStaffUser = async (req, res) => {
 
         const passwordHash = await bcrypt.hash(password, 12);
 
-        const user = await prisma.user.create({
-            data: {
-                name,
-                email,
-                passwordHash,
-                role
-            }
+        const user = await prisma.$transaction(async (tx) => {
+            return tx.user.create({
+                data: {
+                    name,
+                    email: normalizedEmail,
+                    passwordHash,
+                    role,
+
+                    ...(role === "DOCTOR" && {
+                        doctor: {
+                            create: {
+                                name,
+                                email: normalizedEmail
+                            }
+                        }
+                    })
+                },
+                include: {
+                    doctor: true
+                }
+            });
         });
 
         res.status(201).json({
@@ -177,15 +216,19 @@ const createStaffUser = async (req, res) => {
                 name: user.name,
                 email: user.email,
                 role: user.role
-            }
+            },
+            doctor: user.doctor
         });
 
     } catch (error) {
+        console.error("Staff Creation Error:", error);
+
         res.status(500).json({
-            message: error.message
+            message: "Staff account creation failed"
         });
     }
 };
+
 
 
 module.exports = {

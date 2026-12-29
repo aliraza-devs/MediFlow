@@ -1,8 +1,9 @@
 
 const jwt = require("jsonwebtoken");
+const prisma = require("../config/prisma");
 
-// Verify JWT Token
-const protect = (req, res, next) => {
+// Verify JWT Token and Check User Status
+const protect = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
 
@@ -19,7 +20,27 @@ const protect = (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        req.user = decoded;
+        // Verify user from database
+        const user = await prisma.user.findUnique({
+            where: { id: decoded.id },
+            select: {
+                id: true,
+                role: true,
+                isActive: true
+            }
+        });
+
+        if (!user || !user.isActive) {
+            return res.status(401).json({
+                message: "Account is inactive or does not exist."
+            });
+        }
+
+        // Use current database role
+        req.user = {
+            id: user.id,
+            role: user.role
+        };
 
         next();
 
@@ -30,10 +51,10 @@ const protect = (req, res, next) => {
     }
 };
 
+
 // Check User Role
 const authorizeRoles = (...roles) => {
     return (req, res, next) => {
-
         if (!roles.includes(req.user.role)) {
             return res.status(403).json({
                 message: "Access forbidden. You do not have permission."
@@ -43,6 +64,7 @@ const authorizeRoles = (...roles) => {
         next();
     };
 };
+
 
 module.exports = {
     protect,

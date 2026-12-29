@@ -66,4 +66,16 @@ router.get(
     }
 );
 
+// Receptionist-only Route
+router.get(
+    "/receptionist-area",
+    protect,
+    authorizeRoles("RECEPTIONIST"),
+    (req, res) => {
+        res.json({
+            message: "Welcome to Receptionist Area"
+        });
+    }
+);
+
 module.exports = router;

@@ -10,10 +10,49 @@ const {
     deleteDoctor
 } = require("../controllers/doctorController");
 
-router.get("/", getAllDoctors);
-router.get("/:id", getDoctorById);
-router.post("/", createDoctor);
-router.put("/:id", updateDoctor);
-router.delete("/:id", deleteDoctor);
+const {
+    protect,
+    authorizeRoles
+} = require("../middleware/authMiddleware");
+
+// View doctors
+router.get(
+    "/",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getAllDoctors
+);
+
+// View single doctor
+router.get(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getDoctorById
+);
+
+// Add doctor
+router.post(
+    "/",
+    protect,
+    authorizeRoles("ADMIN"),
+    createDoctor
+);
+
+// Update doctor
+router.put(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN"),
+    updateDoctor
+);
+
+// Delete (soft delete) doctor
+router.delete(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN"),
+    deleteDoctor
+);
 
 module.exports = router;

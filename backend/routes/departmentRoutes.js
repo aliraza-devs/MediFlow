@@ -10,10 +10,49 @@ const {
     deleteDepartment
 } = require("../controllers/departmentController");
 
-router.get("/", getAllDepartments);
-router.get("/:id", getDepartmentById);
-router.post("/", createDepartment);
-router.put("/:id", updateDepartment);
-router.delete("/:id", deleteDepartment);
+const {
+    protect,
+    authorizeRoles
+} = require("../middleware/authMiddleware");
+
+// View departments
+router.get(
+    "/",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getAllDepartments
+);
+
+// View single department
+router.get(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN", "DOCTOR", "RECEPTIONIST"),
+    getDepartmentById
+);
+
+// Add department
+router.post(
+    "/",
+    protect,
+    authorizeRoles("ADMIN"),
+    createDepartment
+);
+
+// Update department
+router.put(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN"),
+    updateDepartment
+);
+
+// Delete (soft delete) department
+router.delete(
+    "/:id",
+    protect,
+    authorizeRoles("ADMIN"),
+    deleteDepartment
+);
 
 module.exports = router;
