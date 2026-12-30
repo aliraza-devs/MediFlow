@@ -15,8 +15,8 @@ const generateToken = (user) => {
     );
 };
 
-// Register User
 
+// Register Patient
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, gender, dob, phone } = req.body;
@@ -98,7 +98,6 @@ const registerUser = async (req, res) => {
 const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
- const normalizedEmail = email.trim().toLowerCase();
 
         if (!email || !password) {
             return res.status(400).json({
@@ -106,9 +105,11 @@ const loginUser = async (req, res) => {
             });
         }
 
+        const normalizedEmail = email.trim().toLowerCase();
+
         const user = await prisma.user.findUnique({
-    where: { email: normalizedEmail }
-            });
+            where: { email: normalizedEmail }
+        });
 
         if (!user || !user.isActive) {
             return res.status(401).json({
@@ -149,7 +150,6 @@ const loginUser = async (req, res) => {
 
 
 // Create Staff Account (Admin Only)
-
 const createStaffUser = async (req, res) => {
     try {
         const { name, email, password, role } = req.body;
@@ -187,27 +187,61 @@ const createStaffUser = async (req, res) => {
         const passwordHash = await bcrypt.hash(password, 12);
 
         const user = await prisma.$transaction(async (tx) => {
-            return tx.user.create({
+
+            // Check whether an existing unlinked Doctor profile exists
+            let existingDoctor = null;
+
+            if (role === "DOCTOR") {
+                existingDoctor = await tx.doctor.findUnique({
+                    where: { email: normalizedEmail }
+                });
+
+                if (existingDoctor && existingDoctor.userId) {
+                    throw new Error(
+                        "This Doctor profile is already linked to another account"
+                    );
+                }
+            }
+
+            // Create User account
+            const newUser = await tx.user.create({
                 data: {
                     name,
                     email: normalizedEmail,
                     passwordHash,
-                    role,
-
-                    ...(role === "DOCTOR" && {
-                        doctor: {
-                            create: {
-                                name,
-                                email: normalizedEmail
-                            }
-                        }
-                    })
-                },
-                include: {
-                    doctor: true
+                    role
                 }
             });
+
+            // Link existing Doctor profile or create a new one
+            if (role === "DOCTOR") {
+
+                if (existingDoctor) {
+                    await tx.doctor.update({
+                        where: { id: existingDoctor.id },
+                        data: {
+                            userId: newUser.id
+                        }
+                    });
+                } else {
+                    await tx.doctor.create({
+                        data: {
+                            name,
+                            email: normalizedEmail,
+                            userId: newUser.id
+                        }
+                    });
+                }
+            }
+
+            return newUser;
         });
+
+        const linkedDoctor = role === "DOCTOR"
+            ? await prisma.doctor.findUnique({
+                where: { userId: user.id }
+            })
+            : null;
 
         res.status(201).json({
             message: "Staff account created successfully",
@@ -217,18 +251,26 @@ const createStaffUser = async (req, res) => {
                 email: user.email,
                 role: user.role
             },
-            doctor: user.doctor
+            doctor: linkedDoctor
         });
 
     } catch (error) {
         console.error("Staff Creation Error:", error);
+
+        if (
+            error.code === "P2002" ||
+            error.message.includes("already linked")
+        ) {
+            return res.status(409).json({
+                message: error.message
+            });
+        }
 
         res.status(500).json({
             message: "Staff account creation failed"
         });
     }
 };
-
 
 
 module.exports = {
