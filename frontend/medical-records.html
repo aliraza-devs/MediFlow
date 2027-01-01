@@ -61,7 +61,7 @@
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="card border-0 shadow-sm p-3">
                     <small class="text-muted">Total Records</small>
-                    <h3 class="mt-2 mb-0" id="totalRecords">3</h3>
+                    <h3 class="mt-2 mb-0" id="totalRecords">0</h3>
                     <small class="text-success mt-2">Medical records</small>
                 </div>
             </div>
@@ -69,7 +69,7 @@
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="card border-0 shadow-sm p-3">
                     <small class="text-muted">Today's Records</small>
-                    <h3 class="mt-2 mb-0" id="todayRecords">1</h3>
+                    <h3 class="mt-2 mb-0" id="todayRecords">0</h3>
                     <small class="text-muted mt-2">Today's consultations</small>
                 </div>
             </div>
@@ -77,7 +77,7 @@
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="card border-0 shadow-sm p-3">
                     <small class="text-muted">Patients Covered</small>
-                    <h3 class="mt-2 mb-0" id="patientsCovered">3</h3>
+                    <h3 class="mt-2 mb-0" id="patientsCovered">0</h3>
                     <small class="text-muted mt-2">Unique patients</small>
                 </div>
             </div>
@@ -85,7 +85,7 @@
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="card border-0 shadow-sm p-3">
                     <small class="text-muted">Doctors Involved</small>
-                    <h3 class="mt-2 mb-0" id="doctorsInvolved">2</h3>
+                    <h3 class="mt-2 mb-0" id="doctorsInvolved">0</h3>
                     <small class="text-muted mt-2">Unique doctors</small>
                 </div>
             </div>
@@ -138,45 +138,6 @@
 
                     <tbody id="recordsTableBody">
 
-                        <tr>
-                            <td>MR-1001</td>
-                            <td>Ali Raza</td>
-                            <td>Dr. Ahmed Khan</td>
-                            <td>Hypertension</td>
-                            <td>23 Dec 2026</td>
-                            <td>
-                                <button class="btn btn-sm btn-light view-record-btn">
-                                    <i class="bi bi-eye"></i>
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>MR-1002</td>
-                            <td>Ahmed Khan</td>
-                            <td>Dr. Sara Malik</td>
-                            <td>Common Cold</td>
-                            <td>22 Dec 2026</td>
-                            <td>
-                                <button class="btn btn-sm btn-light view-record-btn">
-                                    <i class="bi bi-eye"></i>
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>MR-1003</td>
-                            <td>Sara Ahmed</td>
-                            <td>Dr. Ahmed Khan</td>
-                            <td>Vitamin Deficiency</td>
-                            <td>20 Dec 2026</td>
-                            <td>
-                                <button class="btn btn-sm btn-light view-record-btn">
-                                    <i class="bi bi-eye"></i>
-                                </button>
-                            </td>
-                        </tr>
-
                     </tbody>
                 </table>
             </div>
@@ -202,21 +163,16 @@
 
                         <div class="col-md-6">
                             <label class="form-label">Patient Name</label>
-                            <select class="form-select" id="recordPatient" required>
-                                <option value="">Select patient</option>
-                                <option>Ali Raza</option>
-                                <option>Ahmed Khan</option>
-                                <option>Sara Ahmed</option>
-                            </select>
+                           <select class="form-select" id="recordPatient" required>
+                             <option value="">Loading patients...</option>
+                           </select>
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label">Doctor Name</label>
                             <select class="form-select" id="recordDoctor" required>
-                                <option value="">Select doctor</option>
-                                <option>Dr. Ahmed Khan</option>
-                                <option>Dr. Sara Malik</option>
-                            </select>
+                             <option value="">Loading doctors...</option>
+                           </select>
                         </div>
 
                         <div class="col-md-6">
@@ -339,6 +295,9 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" id="editRecordBtn">
                     <i class="bi bi-pencil-square"></i> Edit Record
+                </button>
+                <button type="button" class="btn btn-danger d-none" id="deleteRecordBtn">
+                     <i class="bi bi-trash"></i> Delete Record
                 </button>
 
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">

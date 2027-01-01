@@ -2,16 +2,117 @@
 const recordForm = document.getElementById("recordForm");
 const recordModal = document.getElementById("recordModal");
 const recordsTableBody = document.getElementById("recordsTableBody");
+const viewRecordModal = document.getElementById("viewRecordModal");
 
 let records = [];
 let selectedRecordRow = null;
 let isEditingRecord = false;
+let lastViewButton = null;
 
-// Get record details from form
+// ===================================
+// Helper Functions
+// ===================================
+
+function getDateOnly(date) {
+    if (!date) return "";
+    return date.slice(0, 10);
+}
+
+function formatDate(date) {
+    if (!date) return "-";
+
+    return new Date(date).toLocaleDateString("en-GB", {
+        timeZone: "UTC"
+    });
+}
+
+// ===================================
+// Load Patients and Doctors
+// ===================================
+
+async function loadDropdowns() {
+    const patientSelect = document.getElementById("recordPatient");
+    const doctorSelect = document.getElementById("recordDoctor");
+
+    try {
+        // Load patients
+        const patientResponse = await authFetch("/patients");
+        const patientResult = await patientResponse.json();
+
+        if (!patientResponse.ok) {
+            throw new Error(patientResult.message || "Failed to load patients");
+        }
+
+        const activePatients = patientResult.data.filter(
+            patient => patient.status === "ACTIVE"
+        );
+
+        patientSelect.innerHTML = '<option value="">Select Patient</option>';
+
+        activePatients.forEach(patient => {
+            const option = document.createElement("option");
+            option.value = patient.id;
+            option.textContent = patient.name;
+            patientSelect.appendChild(option);
+        });
+
+        // Load doctors
+        const doctorResponse = await authFetch("/doctors");
+        const doctorResult = await doctorResponse.json();
+
+        if (!doctorResponse.ok) {
+            throw new Error(doctorResult.message || "Failed to load doctors");
+        }
+
+        const availableDoctors = doctorResult.data.filter(
+            doctor => doctor.status === "AVAILABLE"
+        );
+
+        doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+
+        availableDoctors.forEach(doctor => {
+            const option = document.createElement("option");
+            option.value = doctor.id;
+            option.textContent = doctor.name;
+            doctorSelect.appendChild(option);
+        });
+
+    } catch (error) {
+        console.error("Dropdown loading error:", error);
+        alert(error.message);
+    }
+}
+
+// ===================================
+// Load Medical Records
+// ===================================
+
+async function loadRecords() {
+    try {
+        const response = await authFetch("/medical-records");
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Failed to load medical records");
+        }
+
+        records = result;
+        renderRecords();
+
+    } catch (error) {
+        console.error("Medical records loading error:", error);
+        alert(error.message);
+    }
+}
+
+// ===================================
+// Get Form Data
+// ===================================
+
 function getRecordFormData() {
     return {
-        patient: document.getElementById("recordPatient").value,
-        doctor: document.getElementById("recordDoctor").value,
+        patientId: document.getElementById("recordPatient").value,
+        doctorId: document.getElementById("recordDoctor").value,
         visitDate: document.getElementById("recordDate").value,
         diagnosis: document.getElementById("recordDiagnosis").value,
         symptoms: document.getElementById("recordSymptoms").value,
@@ -21,20 +122,24 @@ function getRecordFormData() {
     };
 }
 
-// Display records in table
+// ===================================
+// Render Records Table
+// ===================================
+
 function renderRecords() {
     recordsTableBody.innerHTML = "";
 
     records.forEach(function (record) {
         const row = document.createElement("tr");
+
         row.dataset.recordDetails = JSON.stringify(record);
 
         const values = [
             record.id,
-            record.patient,
-            record.doctor,
+            record.patient?.name || "-",
+            record.doctor?.name || "-",
             record.diagnosis,
-            new Date(record.visitDate + "T00:00:00").toLocaleDateString("en-GB")
+            formatDate(record.visitDate)
         ];
 
         values.forEach(function (value) {
@@ -58,65 +163,91 @@ function renderRecords() {
     updateStatistics();
 }
 
-// Update statistics
+// ===================================
+// Update Statistics
+// ===================================
+
 function updateStatistics() {
     document.getElementById("totalRecords").textContent = records.length;
 
-    const today = new Date().toISOString().split("T")[0];
+    const today = new Date().toLocaleDateString("en-CA");
 
     const todayCount = records.filter(record =>
-        record.visitDate === today
+        getDateOnly(record.visitDate) === today
     ).length;
 
-    const uniquePatients = new Set(records.map(record => record.patient));
-    const uniqueDoctors = new Set(records.map(record => record.doctor));
+    const uniquePatients = new Set(
+        records.map(record => record.patientId).filter(Boolean)
+    );
+
+    const uniqueDoctors = new Set(
+        records.map(record => record.doctorId).filter(Boolean)
+    );
 
     document.getElementById("todayRecords").textContent = todayCount;
     document.getElementById("patientsCovered").textContent = uniquePatients.size;
     document.getElementById("doctorsInvolved").textContent = uniqueDoctors.size;
 }
 
-// Add or update record
-recordForm.addEventListener("submit", function (event) {
+// ===================================
+// Add / Update Medical Record
+// ===================================
+
+recordForm.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     const recordData = getRecordFormData();
 
-    if (isEditingRecord && selectedRecordRow) {
-        const recordId = selectedRecordRow.dataset.recordId;
+    try {
+        let response;
 
-        const index = records.findIndex(record => record.id === recordId);
+        if (isEditingRecord && selectedRecordRow) {
+            const recordId = selectedRecordRow.dataset.recordId;
 
-        if (index !== -1) {
-            records[index] = {
-                ...records[index],
-                ...recordData
-            };
+            response = await authFetch(`/medical-records/${recordId}`, {
+                method: "PUT",
+                body: JSON.stringify(recordData)
+            });
+
+        } else {
+            response = await authFetch("/medical-records", {
+                method: "POST",
+                body: JSON.stringify(recordData)
+            });
         }
 
-        alert("Medical record updated successfully!");
+        const result = await response.json();
 
-    } else {
-        const record = {
-            id: "MR-" + (1001 + records.length),
-            ...recordData
-        };
+        if (!response.ok) {
+            throw new Error(result.message || "Failed to save medical record");
+        }
 
-        records.push(record);
+        alert(
+            isEditingRecord
+                ? "Medical record updated successfully!"
+                : "Medical record added successfully!"
+        );
 
-        alert("Medical record added successfully!");
+        resetRecordForm();
+
+        document.activeElement.blur();
+        bootstrap.Modal.getOrCreateInstance(recordModal).hide();
+
+        await loadRecords();
+
+    } catch (error) {
+        console.error("Save record error:", error);
+        alert(error.message);
     }
-
-    resetRecordForm();
-    renderRecords();
-
-    document.activeElement.blur();
-    bootstrap.Modal.getOrCreateInstance(recordModal).hide();
 });
 
-// Reset form
+// ===================================
+// Reset Form
+// ===================================
+
 function resetRecordForm() {
     recordForm.reset();
+
     isEditingRecord = false;
     selectedRecordRow = null;
 
@@ -124,24 +255,32 @@ function resetRecordForm() {
         '<i class="bi bi-plus-lg"></i> Save Record';
 }
 
-// Search records
+// ===================================
+// Search Records
+// ===================================
+
 document.getElementById("recordSearch").addEventListener("input", function () {
     const searchText = this.value.toLowerCase();
 
     recordsTableBody.querySelectorAll("tr").forEach(function (row) {
         const record = JSON.parse(row.dataset.recordDetails);
 
+        const patientName = record.patient?.name || "";
+        const doctorName = record.doctor?.name || "";
+        const diagnosis = record.diagnosis || "";
+
         const matches =
-            record.patient.toLowerCase().includes(searchText) ||
-            record.diagnosis.toLowerCase().includes(searchText);
+            patientName.toLowerCase().includes(searchText) ||
+            doctorName.toLowerCase().includes(searchText) ||
+            diagnosis.toLowerCase().includes(searchText);
 
         row.style.display = matches ? "" : "none";
     });
 });
 
-// View record
-const viewRecordModal = document.getElementById("viewRecordModal");
-let lastViewButton = null;
+// ===================================
+// View Medical Record
+// ===================================
 
 recordsTableBody.addEventListener("click", function (event) {
     const viewButton = event.target.closest(".view-record-btn");
@@ -149,7 +288,6 @@ recordsTableBody.addEventListener("click", function (event) {
     if (!viewButton) return;
 
     lastViewButton = viewButton;
-
     selectedRecordRow = viewButton.closest("tr");
 
     const record = JSON.parse(selectedRecordRow.dataset.recordDetails);
@@ -157,20 +295,38 @@ recordsTableBody.addEventListener("click", function (event) {
     selectedRecordRow.dataset.recordId = record.id;
 
     document.getElementById("viewRecordID").textContent = record.id;
+
     document.getElementById("viewRecordDate").textContent =
-        new Date(record.visitDate + "T00:00:00").toLocaleDateString("en-GB");
-    document.getElementById("viewRecordPatient").textContent = record.patient;
-    document.getElementById("viewRecordDoctor").textContent = record.doctor;
-    document.getElementById("viewRecordDiagnosis").textContent = record.diagnosis;
-    document.getElementById("viewRecordSymptoms").textContent = record.symptoms || "-";
-    document.getElementById("viewRecordTreatment").textContent = record.treatment || "-";
-    document.getElementById("viewRecordPrescription").textContent = record.prescription || "-";
-    document.getElementById("viewRecordNotes").textContent = record.notes || "-";
+        formatDate(record.visitDate);
+
+    document.getElementById("viewRecordPatient").textContent =
+        record.patient?.name || "-";
+
+    document.getElementById("viewRecordDoctor").textContent =
+        record.doctor?.name || "-";
+
+    document.getElementById("viewRecordDiagnosis").textContent =
+        record.diagnosis || "-";
+
+    document.getElementById("viewRecordSymptoms").textContent =
+        record.symptoms || "-";
+
+    document.getElementById("viewRecordTreatment").textContent =
+        record.treatment || "-";
+
+    document.getElementById("viewRecordPrescription").textContent =
+        record.prescription || "-";
+
+    document.getElementById("viewRecordNotes").textContent =
+        record.notes || "-";
 
     bootstrap.Modal.getOrCreateInstance(viewRecordModal).show();
 });
 
-// Edit record
+// ===================================
+// Edit Medical Record
+// ===================================
+
 document.getElementById("editRecordBtn").addEventListener("click", function () {
     if (!selectedRecordRow) return;
 
@@ -178,14 +334,17 @@ document.getElementById("editRecordBtn").addEventListener("click", function () {
 
     isEditingRecord = true;
 
-    document.getElementById("recordPatient").value = record.patient;
-    document.getElementById("recordDoctor").value = record.doctor;
-    document.getElementById("recordDate").value = record.visitDate;
-    document.getElementById("recordDiagnosis").value = record.diagnosis;
-    document.getElementById("recordSymptoms").value = record.symptoms;
-    document.getElementById("recordTreatment").value = record.treatment;
-    document.getElementById("recordPrescription").value = record.prescription;
-    document.getElementById("recordNotes").value = record.notes;
+    document.getElementById("recordPatient").value = record.patientId || "";
+    document.getElementById("recordDoctor").value = record.doctorId || "";
+
+    document.getElementById("recordDate").value =
+        getDateOnly(record.visitDate);
+
+    document.getElementById("recordDiagnosis").value = record.diagnosis || "";
+    document.getElementById("recordSymptoms").value = record.symptoms || "";
+    document.getElementById("recordTreatment").value = record.treatment || "";
+    document.getElementById("recordPrescription").value = record.prescription || "";
+    document.getElementById("recordNotes").value = record.notes || "";
 
     document.getElementById("recordSubmitBtn").innerHTML =
         '<i class="bi bi-pencil-square"></i> Update Record';
@@ -199,7 +358,10 @@ document.getElementById("editRecordBtn").addEventListener("click", function () {
     bootstrap.Modal.getInstance(viewRecordModal).hide();
 });
 
-// Modal cleanup
+// ===================================
+// Modal Cleanup
+// ===================================
+
 recordModal.addEventListener("hidden.bs.modal", function () {
     if (isEditingRecord) {
         resetRecordForm();
@@ -218,41 +380,12 @@ viewRecordModal.addEventListener("hidden.bs.modal", function () {
     }
 });
 
-// Initial sample data
-records = [
-    {
-        id: "MR-1001",
-        patient: "Ali Raza",
-        doctor: "Dr. Ahmed Khan",
-        visitDate: "2026-12-23",
-        diagnosis: "Hypertension",
-        symptoms: "Headache and high blood pressure.",
-        treatment: "Blood pressure monitoring and lifestyle changes.",
-        prescription: "As prescribed by the doctor.",
-        notes: "Follow-up recommended after two weeks."
-    },
-    {
-        id: "MR-1002",
-        patient: "Ahmed Khan",
-        doctor: "Dr. Sara Malik",
-        visitDate: "2026-12-22",
-        diagnosis: "Common Cold",
-        symptoms: "Cough, sneezing and runny nose.",
-        treatment: "Rest and adequate fluids.",
-        prescription: "As prescribed by the doctor.",
-        notes: "Patient advised to rest."
-    },
-    {
-        id: "MR-1003",
-        patient: "Sara Ahmed",
-        doctor: "Dr. Ahmed Khan",
-        visitDate: "2026-12-20",
-        diagnosis: "Vitamin Deficiency",
-        symptoms: "Fatigue and weakness.",
-        treatment: "Dietary improvements.",
-        prescription: "As prescribed by the doctor.",
-        notes: "Follow-up may be required."
-    }
-];
+// ===================================
+// Initialize Medical Records
+// ===================================
+
+records = [];
 
 renderRecords();
+loadDropdowns();
+loadRecords();
